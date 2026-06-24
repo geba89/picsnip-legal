@@ -1,0 +1,65 @@
+/*
+ * picsnip legal/support site — "Dark Studio" theme (mirrors the picsnip app's
+ * design tokens). Self-contained, system fonts only (no third-party font CDN —
+ * fitting for a privacy site).
+ */
+:root {
+  --bg:#16181d; --surface:#1b1e24; --surface-deep:#0f1115;
+  --ink:#f4f5f7; --ink-soft:#c9cdd5; --ink-mute:#8d93a0;
+  --accent:#e85d3d; --accent-soft:#ff9d6e; --accent-bg:rgba(232,93,61,.14);
+  --highlight:#ffd166; --border:#262a32;
+  --radius-md:10px; --radius-lg:14px; --maxw:760px;
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.62; font-size:16px;
+}
+a { color:var(--accent-soft); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:var(--maxw); margin:0 auto; padding:0 20px; }
+
+header.site { border-bottom:1px solid var(--border); background:var(--surface); position:sticky; top:0; z-index:5; }
+header.site .wrap { display:flex; align-items:center; justify-content:space-between; height:58px; gap:16px; }
+.brand { display:flex; align-items:center; gap:9px; font-weight:700; color:var(--ink); font-size:18px; }
+.brand:hover { text-decoration:none; }
+.brand .dot { width:11px; height:11px; border-radius:3px; background:var(--accent); box-shadow:0 0 12px rgba(232,93,61,.6); }
+nav.top a { color:var(--ink-soft); font-size:14px; margin-left:18px; }
+nav.top a:hover { color:var(--ink); }
+
+main { padding:38px 0 60px; }
+h1 { font-size:30px; line-height:1.2; margin:0 0 8px; letter-spacing:-.01em; }
+.lede { color:var(--ink-soft); font-size:17px; margin:0 0 24px; }
+h2 { font-size:20px; margin:36px 0 10px; letter-spacing:-.01em; }
+h3 { font-size:16px; margin:22px 0 6px; color:var(--ink); }
+p, li { color:var(--ink-soft); }
+strong { color:var(--ink); }
+.updated { color:var(--ink-mute); font-size:13px; margin:0 0 26px; }
+.pill { display:inline-block; background:var(--accent-bg); color:var(--accent-soft); border-radius:999px; padding:3px 11px; font-size:12px; font-weight:600; margin-bottom:14px; }
+
+.card-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:28px 0 8px; }
+@media (max-width:640px) { .card-grid { grid-template-columns:1fr; } }
+.card { display:block; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:18px; color:var(--ink); }
+.card:hover { border-color:var(--accent); text-decoration:none; transform:translateY(-1px); transition:transform .12s,border-color .12s; }
+.card h3 { margin:0 0 5px; }
+.card p { margin:0; font-size:14px; color:var(--ink-soft); }
+
+details { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); padding:13px 16px; margin:9px 0; }
+summary { font-weight:600; color:var(--ink); cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+summary::-webkit-details-marker { display:none; }
+summary .chev { color:var(--accent); font-size:12px; transition:transform .2s; }
+details[open] summary .chev { transform:rotate(180deg); }
+details p { margin:11px 0 2px; }
+
+.note { background:var(--surface-deep); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:8px; padding:13px 15px; font-size:14.5px; color:var(--ink-soft); margin:20px 0; }
+.note strong { color:var(--ink); }
+hr { border:none; border-top:1px solid var(--border); margin:30px 0; }
+ul { padding-left:20px; }
+li { margin:5px 0; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; background:var(--surface-deep); padding:1px 6px; border-radius:5px; font-size:.88em; color:var(--ink); }
+
+footer.site { border-top:1px solid var(--border); color:var(--ink-mute); font-size:13px; padding:26px 0 44px; }
+footer.site p { margin:4px 0; color:var(--ink-mute); }
+footer.site a { color:var(--ink-soft); }
